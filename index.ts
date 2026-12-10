@@ -24,8 +24,10 @@ function routeBlock(): string | null {
 	try {
 		const body = stripFrontmatter(readFileSync(skillPath, "utf8"));
 		cached = `<agy_first_default_route>
-Mandatory for this session: you orchestrate, agy does the work. Never dispatch
-a \`task\` subagent — run \`agy\` yourself in one \`bash\` call. Before reading
+Mandatory for this session: you orchestrate, agy does the work. Run \`agy\`
+yourself in one \`bash\` call instead of spawning the default \`task\` agent
+(disabled here). Named roles — \`scout\`, \`reviewer\`, \`researcher\`,
+\`implementer\`, \`fixer-*\` — stay available when a skill requires them. Before
 files, writing code, or running commands, classify the request with the table
 below. When the first row matches, call agy immediately: do not do that work
 inline, do not ask for permission. Verify the artifact on disk, never the reply.

@@ -23,6 +23,11 @@ Decide the route BEFORE reading files, writing code, or running commands.
 | Answer/design/judgment only, no artifact on disk | Answer inline |
 | Answer already in context, or a one-line edit | Do it inline |
 
+Only the default `task` agent is disabled. Named roles — `scout`, `reviewer`,
+`security-reviewer`, `researcher`, `implementer*`, `fixer-*`, `final-reviewer` —
+stay spawnable; a skill that requires one gets it. They still write files through
+`agy`, not by hand.
+
 Brief — agy gets no context you don't type:
 
 ```
