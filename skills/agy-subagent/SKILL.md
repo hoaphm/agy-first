@@ -9,19 +9,21 @@ description: Use when starting any coding, editing, or shell task in this sessio
 
 `agy -p "<task>"` runs a full coding agent (Gemini) on one task, no TTY. Disk is the handoff medium: agy writes files, you verify them. One command per task — agy never sees the conversation.
 
-Default seat: this session is the **orchestrator**; agy is the **default worker**.
-## Default route — delegate first
+Default seat: this session **orchestrates**, agy **does the work**. There is no
+subagent layer — the `task` agent is disabled, so `agy` runs from `bash` here.
+
+## Default route — agy first
 
 Decide the route BEFORE reading files, writing code, or running commands.
 
 | Predicate on the request | Route |
 |---|---|
-| Edits ≥ 1 file, or runs ≥ 1 command, or investigates > 2 files — and the brief fits one self-contained prompt | Dispatch `task` subagent (its agy path). Fire it, then keep working with the user. |
-| Needs omp-only tools: `lsp`, `codegraph_*`, `browser`, `computer`, `mcp__*`, `recall`/`retain`, `skill://`, subagent spawns | Native path, this session |
+| Edits ≥ 1 file, or runs ≥ 1 command, or investigates > 2 files — and the brief fits one self-contained prompt | One `bash` call running `agy` (below). Nothing else touches the files. |
+| Needs omp-only tools: `lsp`, `codegraph_*`, `browser`, `computer`, `mcp__*`, `recall`/`retain`, `skill://`, `agent://` | Native path, this session |
 | Answer/design/judgment only, no artifact on disk | Answer inline |
 | Answer already in context, or a one-line edit | Do it inline |
 
-Brief for every dispatch — agy gets no context you don't type:
+Brief — agy gets no context you don't type:
 
 ```
 TASK: <what to build, absolute paths, exact artifact>
@@ -29,18 +31,14 @@ RULES: Work under <dir>. Do not touch files outside it.
 ACCEPTANCE: <command that must exit 0>; final line RESULT: <sentinel>
 ```
 
-| Red flag (you are about to skip delegation) | Reality |
+| Red flag (you are about to skip agy) | Reality |
 |---|---|
-| "It's faster if I just do it" | Inline work blocks the user's turn; the subagent runs in parallel. |
+| "It's faster if I just do it" | Every inline file edit is a token-costly tool turn you have to verify anyway. One agy call covers the whole task. |
 | "I need to look at the files first" | That reading belongs in the brief; agy reads them. Only a route-predicate tool forces inline. |
 | "The task is small" | Small + file/shell = cheapest agy call there is. Small + omp-tool = inline. |
 | "agy might get it wrong" | Verification is the gate, not the route. Dispatch, then check. |
 
-No confirmation prompt to the user. Delegate, then report the verified result.
-**Already a subagent** (no `task` tool in reach): the table does not apply. Your
-first action is one `bash` call running `agy` with the brief below. Creating or
-editing the files yourself is the failure mode this row exists to prevent; only
-after two failed agy attempts do you switch to native tools and say you fell back.
+No confirmation prompt to the user. Run agy, then report the verified result.
 
 
 ## The call

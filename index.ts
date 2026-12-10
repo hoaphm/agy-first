@@ -24,11 +24,11 @@ function routeBlock(): string | null {
 	try {
 		const body = stripFrontmatter(readFileSync(skillPath, "utf8"));
 		cached = `<agy_first_default_route>
-Mandatory for this session: you are the orchestrator, agy (through the \`task\`
-subagent) is the default worker. Before reading files, writing code, or running
-commands, classify the request with the table below. When the first row matches,
-dispatch a \`task\` subagent immediately — do not do that work inline, do not ask
-the user for permission. Verify the artifact on disk, never the subagent's prose.
+Mandatory for this session: you orchestrate, agy does the work. Never dispatch
+a \`task\` subagent — run \`agy\` yourself in one \`bash\` call. Before reading
+files, writing code, or running commands, classify the request with the table
+below. When the first row matches, call agy immediately: do not do that work
+inline, do not ask for permission. Verify the artifact on disk, never the reply.
 
 ${body}
 </agy_first_default_route>`;
