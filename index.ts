@@ -31,6 +31,10 @@ available when a skill requires them. Before
 files, writing code, or running commands, classify the request with the table
 below. When the first row matches, call agy immediately: do not do that work
 inline, do not ask for permission. Verify the artifact on disk, never the reply.
+agy is the default worker: its tokens draw on the Antigravity plan quota
+(\`agy usage\`), not this session's context window. Route file/shell work,
+reading, and investigation to agy; go inline only for omp-only tools or
+answers already fully in context.
 
 ${body}
 </agy_first_default_route>`;

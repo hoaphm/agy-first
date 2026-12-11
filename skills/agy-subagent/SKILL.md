@@ -15,13 +15,14 @@ subagent layer — `agy` runs from `bash` in this session.
 ## Default route — agy first
 
 Decide the route BEFORE reading files, writing code, or running commands.
+agy is the DEFAULT, not the fallback: its tokens draw on the Antigravity plan
+quota (`agy usage`), not this session's context window. Inline is the exception.
 
 | Predicate on the request | Route |
 |---|---|
-| Edits ≥ 1 file, or runs ≥ 1 command, or investigates > 2 files — and the brief fits one self-contained prompt | One `bash` call running `agy` (below). Nothing else touches the files. |
 | Needs omp-only tools: `lsp`, `codegraph_*`, `browser`, `computer`, `mcp__*`, `recall`/`retain`, `skill://`, `agent://` | Native path, this session |
-| Answer/design/judgment only, no artifact on disk | Answer inline |
-| Answer already in context, or a one-line edit | Do it inline |
+| Answer already fully in context, or a one-line edit needing no lookup | Do it inline |
+| Everything else — file edits, shell commands, code reading, investigation, design, multi-step work | One `bash` call running `agy` (below). Nothing else touches the files. |
 
 Named roles — `scout`, `reviewer`, `security-reviewer`, `researcher`,
 `implementer*`, `fixer-*`, `final-reviewer` — stay spawnable when a skill
@@ -70,7 +71,7 @@ RULES: Work under <dir>. Do not edit files outside it. When done, reply with a f
 - **Self-contained:** file paths, expected artifact, constraints. agy has no context from you.
 - **Named artifact:** "Write the result to <path>" beats parsing prose — files on disk are verifiable.
 - **Sentinel:** the final `RESULT: <sentinel>` proves the turn completed; encode the result in it (e.g. `RESULT: 21 test files`) so a wrong answer can't hide behind `DONE`.
-- **Batch the work:** each call costs ~14k input tokens. One call per task; `--continue` / `--conversation <id>` resumes when a follow-up is genuinely needed.
+- **Batch work:** each call costs ~14k input tokens. One call per task; resume a follow-up with `--conversation <id>` (from the JSON), never `--continue` (most-recent race).
 
 ## Verify before reporting
 
