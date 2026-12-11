@@ -15,8 +15,7 @@ subagent layer — `agy` runs from `bash` in this session.
 ## Default route — agy first
 
 Decide the route BEFORE reading files, writing code, or running commands.
-agy is the DEFAULT, not the fallback: its tokens draw on the Antigravity plan
-quota (`agy usage`), not this session's context window. Inline is the exception.
+agy is the DEFAULT, not the fallback. Inline is the exception.
 
 | Predicate on the request | Route |
 |---|---|
