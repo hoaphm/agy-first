@@ -1,9 +1,9 @@
 # agy-first
 
 omp plugin that makes `agy` (Antigravity CLI, headless Gemini coding agent) the
-default worker. The session acts as orchestrator: any task that edits files or
-runs commands becomes one `agy -p` call issued from `bash`. No subagent layer,
-no `task` agent. The artifact on disk is the proof, not the reply.
+default worker. The session orchestrates and calls `agy -p` from `bash` for any
+task that edits files or runs commands. The artifact on disk is the proof, not
+the reply.
 
 The `agy-subagent` skill ships in `skills/` and its body is appended to the
 system prompt on every `before_agent_start`, so the rule holds without loading
@@ -33,14 +33,8 @@ Or drop the same line into `~/.omp/plugins/package.json` dependencies and run
 | skills | `agy-subagent` (`/skill:agy-subagent`), full reference: flags, prompt rules, verification |
 | behavior | main session calls `agy` directly; two failed attempts fall back to native tools and say so |
 
-**Disables `task`.** Machines installing this plugin should also disable omp's
-default task agent so a stale subagent path cannot reopen:
-
-```yaml
-task:
-  disabledAgents:
-    - task
-```
+**No subagent layer.** The plugin routes all file/shell work through `agy`
+called directly from `bash`; it never depends on or configures subagents.
 
 Requires `agy` on `PATH` and an authenticated Antigravity CLI.
 

@@ -7,10 +7,10 @@ description: Use when starting any coding, editing, or shell task in this sessio
 
 ## Overview
 
-`agy -p "<task>"` runs a full coding agent (Gemini) on one task, no TTY. Disk is the handoff medium: agy writes files, you verify them. One command per task — agy never sees the conversation.
+`agy -p "<prompt>"` runs a full coding agent (Gemini) on one job, no TTY. Disk is the handoff medium: agy writes files, you verify them. One command per job — agy never sees the conversation.
 
 Default seat: this session **orchestrates**, agy **does the work**. There is no
-subagent layer — the `task` agent is disabled, so `agy` runs from `bash` here.
+subagent layer — `agy` runs from `bash` in this session.
 
 ## Default route — agy first
 
@@ -23,10 +23,9 @@ Decide the route BEFORE reading files, writing code, or running commands.
 | Answer/design/judgment only, no artifact on disk | Answer inline |
 | Answer already in context, or a one-line edit | Do it inline |
 
-Only the default `task` agent is disabled. Named roles — `scout`, `reviewer`,
-`security-reviewer`, `researcher`, `implementer*`, `fixer-*`, `final-reviewer` —
-stay spawnable; a skill that requires one gets it. They still write files through
-`agy`, not by hand.
+Named roles — `scout`, `reviewer`, `security-reviewer`, `researcher`,
+`implementer*`, `fixer-*`, `final-reviewer` — stay spawnable when a skill
+requires one. They still write files through `agy`, not by hand.
 
 Brief — agy gets no context you don't type:
 
