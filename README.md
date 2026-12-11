@@ -5,8 +5,9 @@ default worker for any task that edits files, runs commands, or reads code.
 The session orchestrates and calls
 `agy -p` from `bash`; the artifact on disk is the proof, not the reply.
 
-The `agy-subagent` skill ships in `skills/` and its body is appended to the
-system prompt on every `before_agent_start`, so the rule holds without loading
+The `agy-subagent` skill ships in `skills/` and its body is injected at
+session start as a marked `<agy_first_default_route>` user message. It is injected
+once per session (re-armed after compaction), so the rule holds without loading
 anything by hand.
 
 ## Install
@@ -29,7 +30,7 @@ Or drop the same line into `~/.omp/plugins/package.json` dependencies and run
 
 | Surface | Effect |
 |---|---|
-| system prompt | `<agy_first_default_route>` block: route table, brief, red flags |
+| session start | `<agy_first_default_route>` user message: route table, brief, red flags; re-injected after compaction |
 | skills | `agy-subagent` (`/skill:agy-subagent`), full reference: flags, prompt rules, verification |
 | behavior | main session calls `agy` directly; two failed attempts fall back to native tools and say so |
 
@@ -42,6 +43,6 @@ Requires `agy` on `PATH` and an authenticated Antigravity CLI.
 
 ```
 package.json     pi.skills + pi.extensions manifest
-index.ts         before_agent_start hook, appends the skill to the system prompt
+index.ts         session_start/context hook, injects the skill as a user message
 skills/agy-subagent/SKILL.md
 ```
