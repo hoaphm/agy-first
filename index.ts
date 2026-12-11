@@ -8,6 +8,7 @@ const MARKER = "agy-first bootstrap for pi";
 const root = dirname(fileURLToPath(import.meta.url));
 const skillsDir = resolve(root, "skills");
 const skillPath = resolve(skillsDir, "agy-subagent", "SKILL.md");
+const runnerPath = resolve(root, "scripts", "run_verified.sh");
 
 let cached: string | null | undefined;
 
@@ -58,15 +59,16 @@ function routeBlock(): string | null {
 		cached = `<agy_first_default_route>
 ${MARKER}
 
-Mandatory for this session: you orchestrate, agy does the work. Run \`agy\`
-yourself in one \`bash\` call; never spawn subagents for this work. Named
+Mandatory for this session: you orchestrate, agy does the work. Run agy
+yourself in one bash call; never spawn subagents for this work. Named
 roles — \`scout\`, \`reviewer\`, \`researcher\`, \`implementer\`, \`fixer-*\` — stay
-available when a skill requires them. Before
+available when a skill requires them. Before reading
 files, writing code, or running commands, classify the request with the table
-below. When the first row matches, call agy immediately: do not do that work
-inline, do not ask for permission. Verify the artifact on disk, never the reply.
+below. Native-only work stays native; the default-worker row dispatches to
+agy immediately, without asking for permission. Verify the artifact on
+disk, never the reply.
 
-${body}
+${body.replaceAll("{{AGY_FIRST_RUNNER}}", shellQuote(runnerPath))}
 </agy_first_default_route>`;
 		return cached;
 	} catch {
@@ -75,6 +77,9 @@ ${body}
 	}
 }
 
+function shellQuote(path: string): string {
+	return `'${path.replace(/'/g, `'\\''`)}'`;
+}
 function stripFrontmatter(content: string): string {
 	const match = content.match(/^---\n[\s\S]*?\n---\n([\s\S]*)$/);
 	return (match ? match[1] : content).trim();

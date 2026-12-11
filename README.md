@@ -32,7 +32,7 @@ Or drop the same line into `~/.omp/plugins/package.json` dependencies and run
 |---|---|
 | session start | `<agy_first_default_route>` user message: route table, brief, red flags; re-injected after compaction |
 | skills | `agy-subagent` (`/skill:agy-subagent`), full reference: flags, prompt rules, verification |
-| behavior | main session calls `agy` directly; two failed attempts fall back to native tools and say so |
+| behavior | file/shell work goes to `agy`; `scripts/run_verified.sh` pre-checks, dispatches once, gates the result on a checker, reports `VERIFIED`/`UNVERIFIED` |
 
 **No subagent layer.** The plugin routes all file/shell work through `agy`
 called directly from `bash`; it never depends on or configures subagents.
@@ -45,4 +45,7 @@ Requires `agy` on `PATH` and an authenticated Antigravity CLI.
 package.json     pi.skills + pi.extensions manifest
 index.ts         session_start/context hook, injects the skill as a user message
 skills/agy-subagent/SKILL.md
+scripts/run_verified.sh one verified dispatch: pre-check, single agy call, checker gate
+tests/run_verified_test.sh runner fixtures (fake agy)
+tests/bootstrap.test.ts injected runner path check
 ```
