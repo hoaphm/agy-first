@@ -13,25 +13,12 @@ const runnerPath = resolve(root, "scripts", "run_verified.sh");
 let cached: string | null | undefined;
 
 export default function agyFirst(pi: ExtensionAPI) {
-	let injectBootstrap = true;
-
 	pi.on("resources_discover", async () => ({ skillPaths: [skillsDir] }));
 
-	pi.on("session_start", async () => {
-		injectBootstrap = true;
-	});
-
-	// compaction drops the bootstrap message from history: put it back
-	pi.on("session_compact", async () => {
-		injectBootstrap = true;
-	});
-
-	pi.on("agent_end", async () => {
-		injectBootstrap = false;
-	});
-
+	// superpowers-style: insert on every request until the marker is present.
+	// No session_start/agent_end latch: a missed first request self-heals,
+	// and compaction that drops the block re-inserts it immediately.
 	pi.on("context", async (event) => {
-		if (!injectBootstrap) return;
 		if (event.messages.some(containsMarker)) return;
 
 		const block = routeBlock();
