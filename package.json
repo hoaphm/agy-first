@@ -1,6 +1,6 @@
 {
   "name": "agy-first",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Route coding work to the agy (Antigravity) headless worker by default; injects the agy-subagent skill at every session start",
   "type": "module",
   "keywords": ["pi-package"],
